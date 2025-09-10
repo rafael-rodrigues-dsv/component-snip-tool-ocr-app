@@ -1,0 +1,37 @@
+# Configuração da aplicação OCR Screen Capture
+app:
+  name: "OCR Screen Capture App"
+  version: "1.0.0"
+  description: "Aplicação para captura de tela com Win+Shift+S e extração de texto via EasyOCR"
+
+# Configurações do OCR
+ocr:
+  engine: "easyocr"
+  languages: ["pt", "en"]  # Português e Inglês
+  gpu_enabled: false       # Usar GPU se disponível
+  confidence_threshold: 0.3 # Confiança mínima para aceitar texto
+
+# Configurações de automação
+automation:
+  clipboard_check_interval: 0.5  # Segundos entre verificações do clipboard
+  user_action_timeout: 30        # Timeout para ação do usuário (segundos)
+  screen_snip_delay: 0.5         # Delay após Win+Shift+S
+
+# Configurações de processamento de texto
+text_processing:
+  min_text_length: 3           # Tamanho mínimo de texto válido
+  min_letter_ratio: 0.3        # Proporção mínima de letras no texto
+  remove_ocr_artifacts: true   # Remover artefatos comuns do OCR
+  format_output: true          # Aplicar formatação ao texto
+
+# Configurações de arquivo
+file:
+  default_encoding: "utf-8"
+  default_extension: ".txt"
+  include_timestamp: true      # Incluir timestamp no nome sugerido
+
+# Configurações de logging
+logging:
+  level: "INFO"               # DEBUG, INFO, WARNING, ERROR
+  format: "structured"        # structured ou simple
+  include_timestamp: true

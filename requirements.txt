@@ -1,0 +1,19 @@
+# OCR Screen Capture App - Tesseract OCR
+
+# Manipulação de imagens
+Pillow>=10.0.0
+
+# Automação Windows
+pyautogui>=0.9.54
+
+# Processamento de imagem (removido OpenCV)
+# opencv-python>=4.8.0
+
+# OCR Engine (Tesseract)
+pytesseract>=0.3.10
+
+# Configuração YAML
+PyYAML>=6.0
+
+# Numpy
+numpy>=1.21.0

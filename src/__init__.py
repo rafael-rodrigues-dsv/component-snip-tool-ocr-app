@@ -1,0 +1,1 @@
+# OCR Screen Capture App - Package initialization
