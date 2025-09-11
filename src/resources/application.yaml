@@ -16,6 +16,7 @@ automation:
   clipboard_check_interval: 0.5  # Segundos entre verificações do clipboard
   user_action_timeout: 30        # Timeout para ação do usuário (segundos)
   screen_snip_delay: 0.5         # Delay após Win+Shift+S
+  hotkey: "ctrl+shift+o"         # Tecla de atalho para disparar OCR
 
 # Configurações de processamento de texto
 text_processing:

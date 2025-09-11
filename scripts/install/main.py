@@ -5,14 +5,25 @@ from pathlib import Path
 
 def check_tesseract_installed():
     """Verifica se Tesseract já está instalado no sistema"""
-    try:
-        result = subprocess.run(["tesseract", "--version"], 
-                              capture_output=True, text=True, check=True)
-        version = result.stdout.split('\n')[0]
-        print(f"✅ Tesseract encontrado: {version}")
+    import sys
+    from pathlib import Path
+    
+    # Adicionar src ao path para importar o checker
+    src_path = Path(__file__).parent.parent.parent / "src"
+    sys.path.insert(0, str(src_path))
+    
+    from infrastructure.system.tesseract_checker import TesseractChecker
+    
+    found, path, version = TesseractChecker.find_tesseract()
+    
+    if found:
+        if path == "tesseract":
+            print(f"✅ Tesseract encontrado: {version}")
+        else:
+            print(f"✅ {version} (encontrado em {path})")
         return True
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return False
+    
+    return False
 
 def get_venv_python():
     """Retorna caminho do Python do venv se existir"""
@@ -40,17 +51,26 @@ def install_dependencies():
     requirements_path = Path(__file__).parent.parent.parent / "requirements.txt"
     
     try:
-        subprocess.run([python_exe, "-m", "pip", "install", "--upgrade", "pip"], 
-                      check=True, capture_output=True)
+        print("🔄 Atualizando pip...")
+        result = subprocess.run([python_exe, "-m", "pip", "install", "--upgrade", "pip"], 
+                              capture_output=True, text=True)
+        if result.returncode != 0:
+            print(f"⚠️ Aviso pip: {result.stderr}")
         
-        subprocess.run([python_exe, "-m", "pip", "install", "-r", str(requirements_path)], 
-                      check=True, capture_output=True)
+        print("📦 Instalando dependências...")
+        result = subprocess.run([python_exe, "-m", "pip", "install", "-r", str(requirements_path)], 
+                              capture_output=True, text=True)
         
-        print("✅ Dependências Python instaladas!")
-        return True
+        if result.returncode == 0:
+            print("✅ Dependências Python instaladas!")
+            return True
+        else:
+            print(f"❌ Erro na instalação:")
+            print(result.stderr)
+            return False
         
-    except subprocess.CalledProcessError as e:
-        print(f"❌ Erro na instalação: {e}")
+    except Exception as e:
+        print(f"❌ Erro inesperado: {e}")
         return False
 
 if __name__ == "__main__":

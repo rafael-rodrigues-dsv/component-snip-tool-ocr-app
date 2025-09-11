@@ -1,14 +1,14 @@
-# 🤖 OCR SCREEN CAPTURE APP v1.0.0
+# 🤖 OCR SCREEN CAPTURE APP v1.1.0
 
-Aplicação Python para captura de tela com **Win+Shift+S** e extração de texto usando **EasyOCR** com **Clean Architecture**.
+Aplicação Python para captura de tela com **hotkey global** e extração de texto usando **Tesseract OCR** com **Clean Architecture**.
 
 ## 📋 O que a Aplicação Faz
 
 | Funcionalidade | Descrição |
 |----------------|-----------|
-| **⌨️ Automação Win+Shift+S** | Dispara automaticamente a ferramenta de captura do Windows |
+| **⌨️ Hotkey Global** | Ctrl+Shift+O dispara captura instantaneamente |
 | **👤 Seleção interativa** | Usuário seleciona área da tela com o texto desejado |
-| **🔤 OCR avançado** | Extrai texto usando EasyOCR (Deep Learning) |
+| **🔤 OCR avançado** | Extrai texto usando Tesseract OCR (alta precisão) |
 | **📝 Formatação inteligente** | Limpa e formata o texto extraído |
 | **💾 Salvamento flexível** | Usuário escolhe onde salvar o arquivo .txt |
 | **🌍 Multilíngue** | Suporta português e inglês |
@@ -24,11 +24,12 @@ iniciar_ocr_simples.bat
 ### Fluxo de Uso
 
 1. **🚀 Execute o robô** - Duplo clique no `.bat`
-2. **📸 Captura automática** - Win+Shift+S é disparado automaticamente
-3. **👤 Selecione a área** - Arraste para selecionar o texto na tela
-4. **⏳ Processamento** - OCR extrai o texto automaticamente
-5. **💾 Escolha local** - Diálogo para salvar o arquivo .txt
-6. **✅ Pronto!** - Texto extraído salvo no local escolhido
+2. **🎯 Aguarde inicialização** - App fica rodando em background
+3. **⌨️ Pressione Ctrl+Shift+O** - Dispara captura de tela
+4. **👤 Selecione a área** - Arraste para selecionar o texto na tela
+5. **⏳ Processamento** - OCR extrai o texto automaticamente
+6. **💾 Escolha local** - Diálogo para salvar o arquivo .txt
+7. **✅ Pronto!** - Texto extraído salvo no local escolhido
 
 ## 🏗️ Arquitetura Clean Architecture
 
@@ -62,11 +63,11 @@ iniciar_ocr_simples.bat
 
 | Tecnologia | Descrição | Versão |
 |------------|-----------|--------|
-| **Python** | Linguagem principal | 3.8+ |
-| **EasyOCR** | Engine OCR com Deep Learning | ≥1.7.0 |
+| **Python** | Linguagem principal | 3.13+ |
+| **Tesseract** | Engine OCR de alta precisão | ≥5.3.0 |
 | **Pillow** | Manipulação de imagens | ≥10.0.0 |
 | **PyAutoGUI** | Automação Windows | ≥0.9.54 |
-| **OpenCV** | Processamento de imagem | ≥4.8.0 |
+| **Keyboard** | Hotkey listener global | ≥0.13.0 |
 | **Tkinter** | Interface para salvar arquivo | Built-in |
 
 ## ⚡ Performance e Precisão
@@ -99,6 +100,7 @@ text_processing:
 automation:
   clipboard_check_interval: 0.5  # Intervalo de verificação
   user_action_timeout: 30       # Timeout do usuário
+  hotkey: "ctrl+shift+o"         # Tecla de atalho para OCR
 ```
 
 ## 📝 Formato de Saída
@@ -108,7 +110,15 @@ automation:
 - **Conteúdo**: Texto limpo e formatado
 - **Localização**: Escolhida pelo usuário via diálogo
 
-## 🎯 Casos de Uso
+## 🎯 Modo de Operação
+
+### 🔄 Execução Contínua
+- **🔋 Background**: App roda continuamente em segundo plano
+- **⌨️ Hotkey**: Ctrl+Shift+O dispara OCR instantaneamente
+- **💾 Memória**: Baixo consumo quando inativo
+- **🛑 Saída**: Ctrl+C para encerrar
+
+### 🎯 Casos de Uso
 
 - **📄 Documentos digitalizados** - Extrair texto de PDFs em imagem
 - **📱 Screenshots de apps** - Copiar texto de aplicativos

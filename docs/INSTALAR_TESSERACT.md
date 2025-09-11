@@ -48,3 +48,13 @@ Após instalar, execute novamente:
 ```cmd
 iniciar_ocr_simples.bat
 ```
+
+### 🚀 Como Usar
+
+1. **Execute o .bat** - App inicia em background
+2. **Pressione Ctrl+Shift+O** - Dispara captura de tela
+3. **Selecione área** - Arraste para selecionar texto
+4. **Aguarde OCR** - Texto é extraído automaticamente
+5. **Salve arquivo** - Escolha local para salvar .txt
+
+> 📝 **Dica**: Personalize a tecla de atalho editando `hotkey` no arquivo `src/resources/application.yaml`

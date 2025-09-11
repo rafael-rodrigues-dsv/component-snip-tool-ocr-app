@@ -31,11 +31,25 @@ class WindowsAutomation:
         try:
             self.logger.info("⌨️ Executando Win+Shift+S...")
             
-            # Pressionar Win+Shift+S
-            pyautogui.hotkey('win', 'shift', 's')
+            # Limpar clipboard antes
+            self.clear_clipboard()
             
-            # Pequena pausa para o sistema processar
-            time.sleep(0.5)
+            # Usar subprocess para executar comando mais direto
+            import subprocess
+            import os
+            
+            # Tentar método 1: SendKeys via PowerShell
+            try:
+                cmd = 'powershell -Command "Add-Type -AssemblyName System.Windows.Forms; [System.Windows.Forms.SendKeys]::SendWait(\"%{+s}\")"'
+                subprocess.run(cmd, shell=True, check=True, capture_output=True)
+                self.logger.info("👆 Ferramenta de captura ativada via PowerShell")
+            except:
+                # Método 2: pyautogui tradicional
+                pyautogui.hotkey('win', 'shift', 's')
+                self.logger.info("👆 Ferramenta de captura ativada via pyautogui")
+            
+            # Pausa para o sistema processar
+            time.sleep(1.5)
             
             return True
             
@@ -78,10 +92,14 @@ class WindowsAutomation:
             True se limpeza foi bem-sucedida
         """
         try:
-            # Usar pyautogui para limpar clipboard (copiar texto vazio)
-            pyautogui.copy("")
+            import win32clipboard
+            win32clipboard.OpenClipboard()
+            win32clipboard.EmptyClipboard()
+            win32clipboard.CloseClipboard()
             return True
-            
+        except ImportError:
+            # Se win32clipboard não estiver disponível, pular limpeza
+            return True
         except Exception as e:
             self.logger.error(f"Erro ao limpar clipboard: {e}")
             return False

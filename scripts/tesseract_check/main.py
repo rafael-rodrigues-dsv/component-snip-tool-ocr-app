@@ -2,53 +2,29 @@
 import subprocess
 import sys
 
-def find_tesseract_path():
-    """Tenta encontrar Tesseract em locais comuns"""
-    import os
-    from pathlib import Path
-    
-    common_paths = [
-        r"C:\Program Files\Tesseract-OCR\tesseract.exe",
-        r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
-        r"C:\Tesseract-OCR\tesseract.exe"
-    ]
-    
-    for path in common_paths:
-        if Path(path).exists():
-            return path
-    return None
-
 def check_tesseract():
     """Verifica se Tesseract está instalado e acessível"""
+    import sys
+    from pathlib import Path
     
     print("🔍 Verificando Tesseract OCR...")
     
-    # Tentar comando direto primeiro
-    try:
-        result = subprocess.run(["tesseract", "--version"], 
-                              capture_output=True, text=True, check=True)
-        version = result.stdout.split('\n')[0]
-        print(f"✅ {version}")
-        return True
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        pass
+    # Adicionar src ao path para importar o checker
+    src_path = Path(__file__).parent.parent.parent / "src"
+    sys.path.insert(0, str(src_path))
     
-    # Tentar encontrar em locais comuns
-    tesseract_path = find_tesseract_path()
-    if tesseract_path:
-        try:
-            result = subprocess.run([tesseract_path, "--version"], 
-                                  capture_output=True, text=True, check=True)
-            version = result.stdout.split('\n')[0]
-            print(f"✅ {version} (encontrado em {tesseract_path})")
-            
-            # Configurar pytesseract para usar este caminho
-            import pytesseract
-            pytesseract.pytesseract.tesseract_cmd = tesseract_path
+    from infrastructure.system.tesseract_checker import TesseractChecker
+    
+    found, path, version = TesseractChecker.find_tesseract()
+    
+    if found:
+        if path == "tesseract":
+            print(f"✅ {version}")
+        else:
+            print(f"✅ {version} (encontrado em {path})")
+            TesseractChecker.configure_pytesseract(path)
             print("✅ Caminho configurado automaticamente!")
-            return True
-        except Exception:
-            pass
+        return True
     
     print("❌ Tesseract não encontrado!")
     print()

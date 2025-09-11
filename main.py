@@ -22,16 +22,29 @@ def check_python_version():
 
 def check_dependencies():
     """Verifica se dependências estão instaladas"""
+    python_exe = get_python_executable()
     try:
-        import PIL, pyautogui, numpy, pytesseract
+        result = subprocess.run([python_exe, "-c", 
+                               "import PIL, pyautogui, numpy, pytesseract, keyboard"], 
+                              capture_output=True, check=True)
         return True
-    except ImportError:
+    except subprocess.CalledProcessError:
         return False
+
+def get_python_executable():
+    """Retorna o executável Python correto (venv se disponível)"""
+    venv_path = Path(__file__).parent / ".venv"
+    if venv_path.exists():
+        python_exe = venv_path / "Scripts" / "python.exe"
+        if python_exe.exists():
+            return str(python_exe)
+    return sys.executable
 
 def run_script(script_path):
     """Executa um script Python"""
     try:
-        result = subprocess.run([sys.executable, str(script_path)], check=True)
+        python_exe = get_python_executable()
+        result = subprocess.run([python_exe, str(script_path)], check=True)
         return True
     except subprocess.CalledProcessError:
         return False
@@ -66,6 +79,11 @@ def main():
         print("📦 Instalando dependências...")
         if not run_script(scripts_dir / "install" / "main.py"):
             print("❌ Falha na instalação de dependências!")
+            return 1
+        
+        # Verificar novamente após instalação
+        if not check_dependencies():
+            print("❌ Dependências ainda não disponíveis após instalação!")
             return 1
     
     # 3. Verificar Tesseract OCR

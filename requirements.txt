@@ -17,3 +17,6 @@ PyYAML>=6.0
 
 # Numpy
 numpy>=1.21.0
+
+# Hotkey listener
+keyboard>=0.13.0

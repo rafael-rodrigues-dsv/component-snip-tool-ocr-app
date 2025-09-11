@@ -3,6 +3,7 @@ Serviço de aplicação principal - Orquestra todo o fluxo OCR
 """
 
 import time
+import yaml
 from pathlib import Path
 from typing import Optional
 
@@ -25,6 +26,31 @@ class OCRApplicationService:
         self.ocr_engine = TesseractEngine()
         self.file_manager = FileManager()
         self.text_processor = TextProcessingService()
+        self.config = self._load_config()
+    
+    def _load_config(self) -> dict:
+        """Carrega configurações do arquivo YAML"""
+        config_path = Path(__file__).parent.parent.parent / "resources" / "application.yaml"
+        with open(config_path, 'r', encoding='utf-8') as f:
+            return yaml.safe_load(f)
+    
+    def get_hotkey(self) -> str:
+        """Retorna a tecla de atalho configurada"""
+        return self.config.get('automation', {}).get('hotkey', 'ctrl+shift+o')
+    
+    def execute_ocr_capture(self) -> bool:
+        """
+        Executa captura e OCR quando chamado por hotkey
+        
+        Returns:
+            True se executado com sucesso
+        """
+        try:
+            self.logger.info("🚀 Executando OCR via hotkey...")
+            return self.execute_ocr_workflow()
+        except Exception as e:
+            self.logger.error(f"❌ Erro na execução via hotkey: {e}")
+            return False
     
     def execute_ocr_workflow(self) -> bool:
         """
